@@ -3,16 +3,57 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Final project</title>
+    <title>Where do rich countries' emissions really happen?</title>
+      <style>
+  body { font-family: system-ui, sans-serif; max-width: 760px; margin: 2rem auto; padding: 0 1rem; line-height: 1.6; color: #222; }
+  h1 { line-height: 1.2; }
+  img { width: 100%; border: 1px solid #ddd; }
+  table { border-collapse: collapse; width: 100%; margin: 1rem 0; }
+  th, td { padding: 0.35rem 0.6rem; border-bottom: 1px solid #ddd; text-align: right; }
+  th:first-child, td:first-child { text-align: left; }
+  .muted { color: #666; font-size: 0.9rem; }
+</style>
   </head>
   <body>
-    <h1>Final project</h1>
+    <h1>Where do rich countries' emissions really happen?</h1>
+    <p class="muted">Channureas Tan · ESPM 157 final project</p>
     <p>
-      Everything in this <code>web/</code> folder is published to this site on
-      every push to <code>main</code>. Replace this page with your own
-      <code>index.html</code>, such as a write-up of your results, a map
-      exported with <code>leafmap</code>, or a page linking to your dashboard.
-      Files the page loads, such as GeoJSON or images, go alongside it.
+      Countries record CO2 emissions that occur within their boundaries. 
+      But when a country imports goods, the emissions to make them are happening 
+      somewhere else. Consumption-based emissions include imports and exclude exports.
+      If rich countries look cleaner partly because production has shifted overseas,
+      their national figures underplay their footprint.
     </p>
+    <h2>Rich countries import emissions, China exports them</h2>
+    <p>
+      In 2024, the five biggest net importers and exporters of emissions (Our World in Data, million tonnes CO₂):
+    </p>
+    <table>
+      <tr><th>Country</th><th>Production</th><th>Consumption</th><th>Net</th><th>Difference</th></tr>
+      <tr><td>United States</td><td>4,912</td><td>5,447</td><td>+535</td><td>+11%</td></tr>
+      <tr><td>Japan</td><td>970</td><td>1,153</td><td>+183</td><td>+19%</td></tr>
+      <tr><td>Germany</td><td>574</td><td>756</td><td>+182</td><td>+32%</td></tr>
+      <tr><td>United Kingdom</td><td>318</td><td>494</td><td>+177</td><td>+56%</td></tr>
+      <tr><td>France</td><td>261</td><td>399</td><td>+137</td><td>+53%</td></tr>
+      <tr><td>China</td><td>12,401</td><td>10,893</td><td>−1,508</td><td>−12%</td></tr>
+      <tr><td>India</td><td>3,176</td><td>2,660</td><td>−516</td><td>−16%</td></tr>
+      <tr><td>Russia</td><td>1,788</td><td>1,464</td><td>−324</td><td>−18%</td></tr>
+    </table>
+    <p>The US changed most: it was a small net exporter in 1990 and imported 535 million tonnes in 2024.</p>
+    <img src="trade.png" alt="Consumption minus production emissions for ten countries, 1990 to 2024">
+
+    <h2>Can the production numbers be trusted?</h2>
+    <p>I checked OWID's production-based emissions for 2022 against EXIOBASE 3, an independent database, for 44 countries. For the typical country they agree within about 4%, and EXIOBASE tends to be slightly lower. Two exceptions: the US, where EXIOBASE is 25% lower, and Estonia, where EXIOBASE puts 175 million tonnes in metal-ore mining sectors that Estonia doesn't have, which is clearly an error.</p>
+    <img src="compare.png" alt="Scatter plot of EXIOBASE versus OWID CO2 emissions in 2022 by country, log scale">
+
+    <h2>Limits</h2>
+    <ul>
+      <li>Consumption-based data covers 120 countries from 1990 onward.</li>
+      <li>The consumption-based numbers, which the main finding rests on, were not checked against a second source.</li>
+      <li>Gaps between sources for single countries can be as large as the trade effect itself.</li>
+    </ul>
+
+    <p class="muted">Data: <a href="https://github.com/owid/co2-data">Our World in Data CO₂ dataset</a>, <a href="https://source.coop/youssef-harby/exiobase-3">EXIOBASE 3 on Source Cooperative</a>. Code and full analysis: <a href="https://github.com/nureas-blip/REPO-NAME">GitHub repository</a>.</p>
   </body>
 </html>
+

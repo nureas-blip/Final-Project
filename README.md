@@ -1,43 +1,32 @@
 # Final Project
 
-[![Notebook check](../../actions/workflows/main.yml/badge.svg)](../../actions/workflows/main.yml)
+[![Notebook check](https://github.com/nureas-blip/Final-Project/actions/workflows/main.yml/badge.svg)](https://github.com/nureas-blip/Final-Project/actions/workflows/main.yml)
 
 ## Team Members
 
-🦸
-🦹
+🦸 Channureas Tan
 
-## Description
+**Web page:** https://github.com/nureas-blip/Final-Project.git
 
-<!-- Replace this section with your question, your main findings, and links to your web page or dashboard. -->
+## Question
 
-For the final project, you will ask a global change question of your choosing and answer it with
-the tools we have used this semester: tabular data with `pandas` and `ibis`, spatial vector and
-raster data with interactive maps in `leafmap`, and text as data with classifiers, retrieval or
-structured extraction. Good results deserve good communication, so the emphasis is on a clear
-story in your own words, well-designed figures and maps, and a web page or dashboard that a
-reader outside the class could follow.
+How much of rich countries' CO₂ is emitted abroad, in the goods they import, and can the data behind that be trusted?
 
-## What to hand in
+## Findings
 
-- [`proposal.md`](proposal.md), by the proposal deadline.
-- Your analysis in one or more notebooks, run from top to bottom.
-- `prompts/`: your conversations with your coding agent, exported as files.
-- Optionally, a web page in [`web/`](web/), published to GitHub Pages on every push to `main`,
-  and a dashboard or app.
-- An updated README with a statement on AI use.
+- In 2024, consumption-based emissions were higher than production-based ones by 11% for the US, 19% for Japan, 32% for Germany, 53% for France and 56% for the UK. China produced 1,508 million tonnes more than it consumed.
+- The US went from a small net exporter of emissions in 1990 to importing 535 million tonnes in 2024.
+- Against EXIOBASE 3 (2022, 44 countries), OWID's production-based numbers agree within about 4% for the typical country, but the US differs by 25% and EXIOBASE has a clear error for Estonia.
 
-See the [rubric](rubric.md) for how the project is graded.
+## Data
 
-## Setup
+- [Our World in Data CO₂ dataset](https://github.com/owid/co2-data)
+- [EXIOBASE 3 environmental extensions, 2022](https://source.coop/youssef-harby/exiobase-3), streamed with ibis and DuckDB
 
-List the packages your project uses in `requirements.txt`, and delete the ones it does not.
-Never put API keys or tokens in a notebook or commit them; read them from the environment.
+## Running it
 
-GitHub Actions runs two workflows on every push. The notebook check confirms that notebooks are
-valid, every code cell parses, and no credentials are committed; it does not run the notebooks.
-The site workflow publishes the `web/` folder to GitHub Pages.
+Open `notebook.ipynb` and run all cells. Packages are in `requirements.txt`. The notebook reads both datasets from the web, so it needs an internet connection; it also writes the two figures used on the web page into `web/`.
 
-## Links
+## AI use
 
-[🌐 Course Website](https://espm-157.carlboettiger.info/)
+I suggested the project idea and structure, wrote most of the code cells, and drafted the markdown write-ups, and Claude corrected it by comparing the data and wordings. I also suggested the checks for placeholder zeros, the US stressors and the Estonia sectors and Claude wrote the checks code.

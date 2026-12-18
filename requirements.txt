@@ -5,17 +5,3 @@ pyarrow
 duckdb
 ibis-framework[duckdb]
 plotnine
-altair
-# spatial data and maps
-geopandas
-leafmap
-maplibre
-pystac-client
-odc-stac
-rioxarray
-exactextract
-# text as data
-requests
-pydantic
-langchain-openai
-langchain-core
