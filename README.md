@@ -6,7 +6,7 @@
 
 🦸 Channureas Tan
 
-**Web page:** https://github.com/nureas-blip/Final-Project.git
+**Web page:** https://nureas-blip.github.io/Final-Project/
 
 ## Question
 
